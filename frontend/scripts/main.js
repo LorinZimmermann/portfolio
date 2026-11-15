@@ -188,10 +188,6 @@ document.querySelectorAll('[data-module="hero_front"]').forEach((hero) => {
     scheduleNextPhoto();
 });
 
-window.addEventListener('resize', () => {
-    document.querySelectorAll('[data-photo-collage]').forEach(shufflePhotos);
-});
-
 document.querySelectorAll('[data-video-player]').forEach((player) => {
     const launch = player.querySelector('[data-video-launch]');
     const embed = player.querySelector('[data-video-embed]');

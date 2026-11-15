@@ -5,8 +5,8 @@ $archive_counts = get_archive_media_counts();
 
 <footer data-layout="footer">
     <div class="archive-status">
-        <?= esc_html((string) $archive_counts['photos']) ?> FOTOGRAFIEN /
         <?= esc_html((string) $archive_counts['videos']) ?> VIDEOS /
+        <?= esc_html((string) $archive_counts['photos']) ?> FOTOGRAFIEN /
         <?= esc_html((string) $archive_counts['audio']) ?> AUDIOAUFNAHMEN
     </div>
     <div class="footer-content">
