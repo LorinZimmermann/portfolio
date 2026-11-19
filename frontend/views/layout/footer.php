@@ -26,7 +26,7 @@ $archive_counts = get_archive_media_counts();
                     <?php endforeach; ?>
                 </ul>
             </nav>
-            <span>© 2026 LORIN ZIMMERMANN</span>
+            <span>© <?= esc_html((string) current_time('Y')) ?> LORIN ZIMMERMANN</span>
         </div>
     </div>
 </footer>
