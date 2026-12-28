@@ -1,12 +1,4 @@
 <?php
-/**
- * Funktionen in dieser Datei können überall im Projekt verwendet werden.
- * Wenn eine neue globale Funktion benötigt wird, bitte hier ergänzen.
- *
- * Diese globalen Funktionen sind nicht Wordpress-spezifisch.
- */
-
-// -> Details einer Mediendatei anhand der ID laden
 function get_media_by_id(int|string $id, string $size = 'm'): false|array
 {
     $id = (int) $id;
@@ -25,7 +17,6 @@ function get_media_by_id(int|string $id, string $size = 'm'): false|array
     return $data;
 }
 
-// -> Ein Menu anhand des Keys laden
 function get_menu_by_slug(string $slug): array
 {
     $theme_locations = get_nav_menu_locations();

@@ -1,33 +1,58 @@
-# README
+# Portfolio-Website
 
-Zuerst habe ich mit Figma Make ein simples Design im Swiss-Design-Stil erstellt. Anschliessend habe ich anhand der Tutorials ein eigenes WordPress-Theme umgesetzt. Für WordPress habe ich mich vor allem entschieden, weil ich das Portfolio damit stetig erweitern kann.
+## Kurzbeschreibung
+
+Eine minimalistische Portfolio-Website im Swiss-Design-Stil, die als persönliches Archiv für meine Arbeiten dient. Im Mittelpunkt stehen klare Typografie, eine reduzierte Gestaltung und gezielte, dezente Interaktionen.
+
+Das Portfolio präsentiert Foto-, Video- und Audioprojekte und lässt sich laufend erweitern. Das eigens entwickelte WordPress-Theme stellt die Inhalte über passende Module dar. Die Projekte werden im WordPress-Backend mit Carbon Fields erfasst und im Frontend in einem responsiven Layout ausgegeben. Ein gemeinsamer Header und Footer bilden den Rahmen der Seiten; Styles und JavaScript ergänzen das Layout und die Interaktionen.
+
+Auf der Startseite sorgen zwei kleine Interaktionen für Abwechslung:
+
+- Eine Fotocollage ordnet die Bilder dynamisch an.
+- Die Schriftart meines Namens wechselt.
 
 ## Prozessdokumentation
 
-### Kurzbeschreibung
+### 1. Konzeption und Design (15.–21. Oktober)
 
-Das Theme bildet das Portfolio von Lorin Zimmermann ab. Inhalte wie Foto-, Video- und Audioprojekte werden im Backend mit Carbon Fields erfasst und im Frontend durch passende Module dargestellt. Ein gemeinsamer Header und Footer bilden den Rahmen der Seiten; Styles und JavaScript ergänzen responsive Layouts und interaktive Elemente.
+- Entwurf des ersten Designs und Layouts mit **Figma Make**.
+- Entwicklung des visuellen Konzepts: Swiss Design, klare Hierarchie und Weissraum; im Zentrum steht ein übersichtliches Archiv statt visueller Reizüberflutung.
+- Konzeption der beiden Mikrointeraktionen auf der Startseite: die dynamische Anordnung der Fotos und der wechselnde Schriftschnitt meines Namens.
 
-### Learnings
+### 2. Umsetzung der Module und Systemaufbau (20. Oktober–11. November)
 
-- Die Trennung von Backend-Konfiguration, Datenaufbereitung und Frontend-Templates erleichtert die Pflege und Erweiterung des Themes.
-- Ein modulares Inhaltsmodell ermöglicht es, Seiten flexibel zusammenzustellen, ohne für jede Seite ein eigenes Template zu benötigen.
-- Medien brauchen je nach WordPress-Feld eine zusätzliche Aufbereitung: Im Frontend werden zum Beispiel Bild-URLs und Alternativtexte sowie Audio-Datei-URLs benötigt.
-- Interaktionen wie Audio-Steuerung und Fotocollage sollten mit dem tatsächlichen Lade- und Wiedergabestatus der Medien umgehen.
-- Responsive Darstellung und reduzierte Animationen müssen bei interaktiven Komponenten mitgedacht werden.
+- Entscheidung für **WordPress** als CMS, damit sich Projekte und Inhalte langfristig unkompliziert ergänzen lassen.
+- Erarbeitung der Grundlagen mit den vom Studium bereitgestellten **YouTube-Tutorials** und Auswahl der Bausteine für den modularen Aufbau.
+- Entwicklung eines eigenen WordPress-Themes mit **Carbon Fields** zur Erfassung der Inhalte.
+- Umsetzung und Anpassung des Codes mit **PhpStorm**; **GitHub** dient der Versionsverwaltung.
 
-### Schwierigkeiten
+### 3. Erste Go-Live-Prüfung (11. November)
 
-- WordPress liefert Medienfelder nicht immer in der Form, die ein Frontend-Template benötigt. Die Daten müssen daher vor der Ausgabe passend aufbereitet werden.
-- Videos sollen erst nach einer bewussten Aktion geladen werden. Dafür müssen Embed, Vorschaubild und Play-Button miteinander abgestimmt sein.
-- Die Audio-Steuerung muss den Zustand des HTML-Audioelements korrekt abbilden, etwa beim Laden der Dauer, beim Springen in der Aufnahme und beim Ende der Wiedergabe.
-- Die Fotocollage verändert ihre Anordnung dynamisch und zeigt abhängig von der Bildschirmbreite unterschiedlich viele Bilder. Layout, Shuffle-Aktion und Animation müssen dabei zusammenpassen.
+- Erster Durchgang durch die vom Studium bereitgestellte **Go-Live-Checkliste**, mit besonderem Fokus auf die Sicherheit der Website und mögliche offene Punkte.
 
-## Struktur
+### 4. Content-Aufbereitung und Feinschliff (16.–26. November)
 
-- `backend/`: WordPress- und Carbon-Fields-Konfiguration sowie gemeinsame Helfer
-- `frontend/`: Styles, Skripte und Templates für Layouts, Seiten und Module
-- `manuals/`: Menü-Anleitung und Checkliste für die Veröffentlichung
+- Aufbereitung der Arbeitsproben und Medien für das Web, unter anderem hinsichtlich Dateigrössen, Formaten und Auflösungen.
+- Einfügen der Inhalte in WordPress und laufende Anpassung ihrer Darstellung, damit die einzelnen Projekte stimmig ins Gesamtbild und Raster passen.
+
+### 5. Launch
+
+- Abschliessende Sicherheitskontrolle anhand der **Go-Live-Checkliste** vor der Veröffentlichung.
+
+## Learnings
+
+- **Weniger ist mehr:** Klare Strukturen und wenige, gezielt platzierte Interaktionen wirken professionell und zeitlos.
+- **Sicherheit früh prüfen:** Die Go-Live-Checkliste half, Sicherheitsaspekte frühzeitig zu berücksichtigen und offene Punkte vor der Veröffentlichung zu erkennen.
+- **Content iterativ gestalten:** Wie die Projektmodule im Gesamtbild wirken, zeigt sich oft erst beim Befüllen. Zeit für Anpassungen einzuplanen, ist deshalb wichtig.
+- **Daten passend aufbereiten:** Medienfelder in WordPress liefern nicht immer direkt die Daten, die ein Frontend benötigt. Bild-URLs, Alternativtexte und Audio-Datei-URLs müssen für die Ausgabe berücksichtigt werden.
+
+## Schwierigkeiten und Herausforderungen
+
+- **Hosting, WordPress und PhpStorm verbinden:** Die Verbindung zwischen Hosting, WordPress-Installation und Entwicklungsumgebung einzurichten, war eine der grössten technischen Hürden.
+- **Dem minimalistischen Konzept treu bleiben:** Trotz der Möglichkeiten von KI-Tools und der schnellen Umsetzung zusätzlicher Ideen den gestalterischen Fokus zu bewahren, erforderte bewusste Entscheidungen.
+- **Individuelle Interaktionen umsetzen:** Die dynamische Fotocollage und der Schriftwechsel liessen sich nicht mit Standard-Bordmitteln realisieren und erforderten die Einarbeitung in den Code.
+- **Darstellung beim Befüllen anpassen:** Beim Einfügen der Projekte waren wiederholt Anpassungen nötig, damit die Inhalte im Raster optimal und stimmig wirken.
+- **Medienzustände berücksichtigen:** Video- und Audiokomponenten müssen unter anderem Lade- und Wiedergabestatus korrekt abbilden. Videos werden erst nach einer bewussten Aktion geladen.
 
 ## Verfügbare Module
 
@@ -36,10 +61,16 @@ Das Theme bildet das Portfolio von Lorin Zimmermann ab. Inhalte wie Foto-, Video
 - Foto-, Video- und Audioprojekte
 - Rechtliche Informationen
 
-## Ressourcen
+## Projektstruktur
 
-- [WordPress Theme Handbook](https://developer.wordpress.org/themes/)
-- [WordPress Template-Parts](https://developer.wordpress.org/reference/functions/get_template_part/)
-- [Carbon Fields Dokumentation](https://docs.carbonfields.net/)
-- [MDN: HTMLMediaElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement)
-- [MDN: CSS Grid Layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout)
+- `backend/`: WordPress- und Carbon-Fields-Konfiguration sowie Helfer
+- `frontend/`: Styles, Skripte und Templates für Layouts, Seiten und Module
+
+## Ressourcen und Tools
+
+- **Design:** Figma Make
+- **CMS und Inhalte:** WordPress, Carbon Fields
+- **Entwicklungsumgebung:** PhpStorm
+- **Versionsverwaltung:** GitHub
+- **Lernressourcen:** YouTube-Tutorials (bereitgestellt durch das Studium)
+- **Sicherheit:** Go-Live-Checkliste (bereitgestellt durch das Studium)

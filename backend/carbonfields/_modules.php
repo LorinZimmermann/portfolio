@@ -2,7 +2,6 @@
 use Carbon_Fields\Container;
 use Carbon_Fields\Field;
 
-// -> Konfiguration der verschiedenen Module
 Container::make('post_meta', 'Module')
     ->where('post_type', '=', 'page')
     ->add_fields([
