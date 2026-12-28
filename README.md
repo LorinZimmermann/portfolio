@@ -65,5 +65,5 @@ Das Portfolio präsentiert Foto-, Video- und Audioprojekte und lässt sich laufe
 - **CMS und Inhalte:** WordPress, Carbon Fields
 - **Entwicklungsumgebung:** PhpStorm
 - **Versionsverwaltung:** GitHub
-- **Lernressourcen:** YouTube-Tutorials (bereitgestellt durch das Studium)
-- **Sicherheit:** Go-Live-Checkliste (bereitgestellt durch das Studium)
+- **Lernressourcen:** YouTube-Tutorials
+- **Sicherheit:** Go-Live-Checkliste
