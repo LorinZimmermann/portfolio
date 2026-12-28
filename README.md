@@ -4,7 +4,7 @@
 
 Eine minimalistische Portfolio-Website im Swiss-Design-Stil, die als persönliches Archiv für meine Arbeiten dient. Im Mittelpunkt stehen klare Typografie und eine reduzierte Gestaltung.
 
-Das Portfolio präsentiert Foto-, Video- und Audioprojekte und lässt sich laufend erweitern. Das eigens entwickelte WordPress-Theme stellt die Inhalte über passende Module dar. Die Projekte werden im WordPress-Backend mit Carbon Fields erfasst und im Frontend in einem responsiven Layout ausgegeben. Ein gemeinsamer Header und Footer bilden den Rahmen der Seiten. Styles und JavaScript ergänzen das Layout.
+Das Portfolio präsentiert Foto-, Video- und Audioprojekte und lässt sich laufend erweitern. Das eigens entwickelte WordPress-Theme stellt die Inhalte über passende Module dar. Die Projekte werden im WordPress-Backend mit Carbon Fields erfasst und im Frontend in einem responsiven Layout ausgegeben. Ein gemeinsamer Header und Footer bilden den Rahmen der Seiten; Styles und JavaScript ergänzen das Layout und die Interaktionen.
 
 ## Prozessdokumentation
 
