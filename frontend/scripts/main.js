@@ -22,17 +22,6 @@ const updateArchiveClock = () => {
     }
 };
 
-document.querySelectorAll('[data-module="hero_front"] .letter').forEach((letter) => {
-    const fonts = ['Avenir Next', 'Gill Sans', 'Optima', 'Futura', 'Century Gothic', 'Trebuchet MS'];
-    const changeFont = () => {
-        const font = fonts[Math.floor(Math.random() * fonts.length)];
-        letter.style.fontFamily = `"${font}", sans-serif`;
-    };
-
-    changeFont();
-    window.setInterval(changeFont, 1500 + Math.random() * 1500);
-});
-
 updateArchiveClock();
 if (document.querySelector('[data-current-time]')) {
     window.setInterval(updateArchiveClock, 1000);

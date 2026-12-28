@@ -1,7 +1,4 @@
 <?php
-
-// todo: Hier die Getter für die Globalen Informationen definieren
-
 /**
  * Liefert die im Backend erfassten Medien über alle Seitenmodule hinweg.
  */
