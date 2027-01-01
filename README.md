@@ -63,7 +63,5 @@ Das Portfolio präsentiert Foto-, Video- und Audioprojekte und lässt sich laufe
 
 - **Design:** Figma Make
 - **CMS und Inhalte:** WordPress, Carbon Fields
-- **Entwicklungsumgebung:** PhpStorm
+- **Entwicklungsumgebung:** PhpStorm mit GitHub Copilot
 - **Versionsverwaltung:** GitHub
-- **Lernressourcen:** YouTube-Tutorials
-- **Sicherheit:** Go-Live-Checkliste

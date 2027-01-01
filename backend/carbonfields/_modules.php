@@ -42,7 +42,7 @@ Container::make('post_meta', 'Module')
                 Field::make('text', 'type', 'Art der Fotografie'),
                 Field::make('textarea', 'description', 'Projektbeschreibung'),
                 Field::make('media_gallery', 'images', 'Bilder')
-                    ->set_help_text('Füge beliebig viele Bilder hinzu. Pro Aufruf werden zufällig zehn Bilder angezeigt.')
+                    ->set_help_text('Füge beliebig viele Bilder hinzu. Je nach Bildschirmbreite werden bis zu 40 Bilder angezeigt.')
                     ->set_required(),
             ])
             ->add_fields('audio_project', 'Audioprojekt', [
@@ -96,7 +96,7 @@ function render_modules(): void
                     }
                 }
                 shuffle($images);
-                $module['images'] = array_slice($images, 0, 20);
+                $module['images'] = array_slice($images, 0, 40);
                 break;
             case 'audio_project':
                 $audio = $module['audio'] ?? '';

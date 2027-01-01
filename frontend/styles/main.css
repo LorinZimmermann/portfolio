@@ -743,13 +743,13 @@ body {
         text-underline-offset: 3px;
     }
     .photo-collage {
-        column-count: 5;
-        column-gap: 8px;
+        --photo-gap: 8px;
+        position: relative;
     }
     .photo {
         --photo-delay: 0ms;
-        break-inside: avoid;
-        margin: 0 0 8px;
+        position: absolute;
+        margin: 0;
         aspect-ratio: 3 / 2;
     }
     .photo-collage.is-shuffling .photo:not([hidden]) {
@@ -1067,10 +1067,6 @@ body {
             justify-self: end;
             width: max-content;
         }
-        .photo-collage {
-            column-count: 3;
-            column-gap: 8px;
-        }
     }
     [data-module="audio_project"] {
         .project-header {
@@ -1247,10 +1243,6 @@ body {
         .shuffle-button {
             grid-row: 3;
             justify-self: end;
-        }
-        .photo-collage {
-            column-count: 2;
-            column-gap: 8px;
         }
     }
     [data-module="audio_project"] {

@@ -53,6 +53,66 @@ if (header) {
     }, { passive: true });
 }
 
+const layoutPhotos = (collage) => {
+    const gap = Number.parseFloat(window.getComputedStyle(collage).getPropertyValue('--photo-gap'));
+    const photos = [...collage.querySelectorAll('[data-photo-item]:not([hidden])')];
+
+    if (!collage.clientWidth || !photos.length) {
+        return;
+    }
+
+    const targetRowCount = Math.max(2, Math.round(collage.clientWidth / 240));
+    const rowCount = Math.ceil(photos.length / targetRowCount);
+    const baseRowCount = Math.floor(photos.length / rowCount);
+    const extraPhotos = photos.length % rowCount;
+    let photoIndex = 0;
+    let top = 0;
+
+    for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
+        const photosInRow = baseRowCount + (rowIndex < extraPhotos ? 1 : 0);
+        const rowPhotos = photos.slice(photoIndex, photoIndex + photosInRow);
+        const availableWidth = collage.clientWidth - gap * (photosInRow - 1);
+        const weights = rowPhotos.map((photo) => {
+            const ratio = window.getComputedStyle(photo).aspectRatio.match(/(\d*\.?\d+)\s*\/\s*(\d*\.?\d+)/);
+            const aspectRatio = ratio ? Number(ratio[1]) / Number(ratio[2]) : 3 / 2;
+
+            return Math.max(0.8, Math.min(aspectRatio, 2));
+        });
+        const totalWeight = weights.reduce((total, weight) => total + weight, 0);
+        const rowHeight = Math.max(120, Math.min(320, availableWidth / totalWeight));
+        let left = 0;
+
+        rowPhotos.forEach((photo, index) => {
+            const width = index === rowPhotos.length - 1
+                ? collage.clientWidth - left
+                : availableWidth * weights[index] / totalWeight;
+
+            photo.style.left = `${left}px`;
+            photo.style.top = `${top}px`;
+            photo.style.width = `${width}px`;
+            photo.style.height = `${rowHeight}px`;
+            left += width + gap;
+        });
+
+        photoIndex += photosInRow;
+        top += rowHeight + gap;
+    }
+
+    collage.style.height = `${Math.max(0, top - gap)}px`;
+};
+
+const updateVisiblePhotos = (collage) => {
+    const photos = [...collage.querySelectorAll('[data-photo-item]')];
+    const photosPerRow = Math.max(2, Math.round(collage.clientWidth / 240));
+    const maxPhotos = Math.min(photos.length, Math.max(10, photosPerRow * 4));
+
+    photos.forEach((photo, index) => {
+        photo.hidden = index >= maxPhotos;
+    });
+
+    layoutPhotos(collage);
+};
+
 const shufflePhotos = (collage) => {
     const photos = [...collage.querySelectorAll('[data-photo-item]')];
     const layouts = ['portrait', 'landscape', 'wide', 'tall', 'square'];
@@ -62,11 +122,7 @@ const shufflePhotos = (collage) => {
         [photos[index], photos[randomIndex]] = [photos[randomIndex], photos[index]];
     }
 
-    const maxPhotos = window.innerWidth <= 768 ? 10 : 20;
-    const visiblePhotos = photos.slice(0, maxPhotos);
-    const hiddenPhotos = photos.slice(visiblePhotos.length);
-
-    visiblePhotos.forEach((photo, index) => {
+    photos.forEach((photo, index) => {
         photo.classList.remove('portrait', 'landscape', 'wide', 'tall', 'square');
         photo.classList.add('photo', layouts[Math.floor(Math.random() * layouts.length)]);
         photo.style.order = index;
@@ -74,11 +130,8 @@ const shufflePhotos = (collage) => {
         photo.hidden = false;
         collage.appendChild(photo);
     });
-    hiddenPhotos.forEach((photo) => {
-        photo.hidden = true;
-        collage.appendChild(photo);
-    });
 
+    updateVisiblePhotos(collage);
     collage.classList.remove('is-shuffling');
     window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
@@ -89,6 +142,12 @@ const shufflePhotos = (collage) => {
 
 document.querySelectorAll('[data-photo-collage]').forEach((collage) => {
     shufflePhotos(collage);
+
+    let resizeFrame = 0;
+    window.addEventListener('resize', () => {
+        window.cancelAnimationFrame(resizeFrame);
+        resizeFrame = window.requestAnimationFrame(() => updateVisiblePhotos(collage));
+    }, { passive: true });
 
     const shuffleButton = collage.closest('[data-module="photography_project"]')
         ?.querySelector('[data-photo-shuffle]');
